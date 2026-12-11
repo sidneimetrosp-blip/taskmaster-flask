@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+    135deg,
+    #f4f6f9,
+    #dfe9f3
+    );
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+h2 {
+    color: #555;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+a {
+    text-decoration: none;
+    margin-left: 10px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+s {
+    color: gray;
+}
+.estatisticas {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.estatisticas h2 {
+    margin-top: 0;
+}
+
+.estatisticas p {
+    margin: 5px 0;
+}
+.filtros {
+    margin-bottom: 20px;
+}
+
+.filtros a {
+    background: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-right: 5px;
+    text-decoration: none;
+}
+
+.filtros a:hover {
+    background: #1d4ed8;
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header p {
+    color: #666;
+}
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #777;
+    font-size: 0.9em;
+}
+s {
+    color: gray;
+}
+
+li:has(s) {
+    opacity: 0.7;
+}

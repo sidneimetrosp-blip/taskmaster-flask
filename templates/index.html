@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TaskMaster</title>
+    
+        <link rel="stylesheet"
+              href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+
+        <header>
+
+            <h1>✅ TaskMaster</h1>
+        
+            <p>
+                Aplicação Web desenvolvida em Flask para gerenciamento de tarefas.
+            </p>
+        
+        </header>
+
+        <div class="estatisticas">
+
+            <h2>📊 Resumo</h2>
+        
+            <p>Total: {{ total }}</p>
+        
+            <p>Pendentes: {{ pendentes }}</p>
+        
+            <p>Concluídas: {{ concluidas }}</p>
+        
+        </div>
+        <div class="filtros">
+
+            <a href="/?filtro=todas">Todas</a>
+        
+            <a href="/?filtro=pendentes">Pendentes</a>
+        
+            <a href="/?filtro=concluidas">Concluídas</a>
+        
+        </div>
+
+    <form action="/adicionar" method="POST">
+
+        <input
+            type="text"
+            name="texto_tarefa"
+            placeholder="Digite uma tarefa"
+            required>
+
+        <button type="submit">
+            Adicionar
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Minhas Tarefas</h2>
+
+    <ul>
+        {% for tarefa in tarefas %}
+
+            <li>
+
+                {% if tarefa['feito'] %}
+
+                    <s>{{ tarefa['texto'] }}</s>
+
+                {% else %}
+
+                <strong>{{ tarefa['texto'] }}</strong>
+
+                <br>
+                
+                <small>
+                Criada em: {{ tarefa['data_criacao'] }}
+                </small>
+
+                    <a href="/completar/{{ tarefa['id'] }}">
+                        ✅ Concluir
+                    </a>
+                    
+                    <a
+                    href="/excluir/{{ tarefa['id'] }}"
+                    onclick="return confirm('Deseja realmente excluir esta tarefa?')">
+
+                    🗑️ Excluir
+                    </a>
+
+                {% endif %}
+
+            </li>
+
+        {% endfor %}
+    </ul>
+<footer>
+
+    <hr>
+
+    <p>
+        Desenvolvido por Sidnei Rodrigues utilizando Python, Flask, HTML e CSS.
+    </p>
+
+</footer>
+</body>
+</html>
